@@ -5,20 +5,20 @@
       <img src="assets/img/Design_sem_nome_1_-removebg-preview.png" alt="Logo You_Edu">
     </div>
 
-    <form action="">
+    <form (ngSubmit)="cadastrar()">
       <div class="inputs">
-        <input type="email" required placeholder="Email">
-        <input type="password" required placeholder="Senha">
-        <input type="password" required placeholder="Repita a senha">
-        <input type="text" required placeholder="Nome">
+        <input [(ngModel)]= "usuario.login" type="email" name="login" placeholder="Email">
+        <input [(ngModel)]="usuario.senha" name="senha" type="password" required placeholder="Senha">
+        <input [(ngModel)] = "usuario.repetirSenha" name="senha" type="password" required placeholder="Repita a senha">
+        <input [(ngModel)] = "usuario.nome" name= "name" type="text" required placeholder="Nome">
 
         <div class="radio">
           <label>
-            <input type="radio" name="perfil" value="aluno">
+            <input [(ngModel)]="usuario.tipo" value="ALUNO" name="tipo" type="radio" name="tipo" value="ALUNO">
             ALUNO
           </label>
           <label>
-            <input type="radio" name="perfil" value="professor">
+            <input [(ngModel)] = "usuario.tipo" name="tipo" value="PROFESSOR" type="radio" name="tipo" value="PROFESSOR">
             PROFESSOR
           </label>
         </div>
@@ -26,5 +26,6 @@
 
       <button type="submit">Cadastrar</button>
     </form>
+    <p><a routerLink="/inicial">Já possuo cadastro</a></p>
   </div>
 </body>
